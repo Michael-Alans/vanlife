@@ -70,87 +70,105 @@ body {
 }
 
 /* Header */
+/* --- Header Layout --- */
 header {
-    height: 110px;
+    height: 80px; /* Reduced for a sleeker profile */
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    padding: var(--spacing-sm) var(--spacing-xl);
-    background-color: var(--color-bg-dark); /* Darker background for header */
-    box-shadow: var(--shadow-sm);
+    padding: 0 var(--spacing-lg);
+    background-color: var(--color-bg-dark);
+    box-shadow: var(--shadow-md);
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 
-header .site-logo {
-    color: var(--color-primary-accent);
-    margin-right: auto;
-    text-transform: uppercase;
-    font-weight: 900;
-    font-size: 1.9rem;
-    letter-spacing: -0.5px;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-header .site-logo:hover {
-    transform: scale(1.02);
-    opacity: 0.9;
-}
-
-header a {
-    color: var(--color-text-light); /* Lighter text for nav links */
-    font-weight: 500;
-    padding: var(--spacing-xs) var(--spacing-sm);
-    position: relative;
-}
-
-header a:hover {
-    color: var(--color-text-lightest); /* Lighter on hover */
-}
-
-header a::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 2px;
-    background-color: var(--color-primary-accent);
-    transition: width 0.3s ease-out;
-}
-
-header a:hover::after,
-header a.active::after {
-    width: 80%;
-}
-
-header button {
-    cursor: pointer;
-    background: none;
+/* --- Navigation & Hamburger Logic --- */
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
     border: none;
-    padding: 0;
+    cursor: pointer;
+    z-index: 1001;
 }
 
-header .login-icon {
-    height: 1.125rem;
-    width: 1.125rem;
-    vertical-align: middle;
-    margin-left: 6px;
-    opacity: 0.8;
+.hamburger-bar {
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-text-lightest);
+    border-radius: 10px;
+    transition: all 0.3s ease;
 }
 
-header .login-link {
-    display: inline-flex;
+/* Hamburger Animation to 'X' */
+.menu-toggle.open .hamburger-bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+.menu-toggle.open .hamburger-bar:nth-child(2) { opacity: 0; }
+.menu-toggle.open .hamburger-bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+.nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Hidden by default */
+    width: 70%;
+    height: 100vh;
+    background-color: var(--color-bg-darkest);
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    color: var(--color-primary-accent);
-    font-weight: 600;
-    transition: all 0.2s ease;
+    justify-content: center;
+    gap: var(--spacing-xl);
+    transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+    box-shadow: var(--shadow-lg);
 }
 
-header .login-link:hover {
-    color: #92CDFF; /* Slightly lighter accent on hover */
-    transform: translateY(-1px);
+.nav-menu.active {
+    right: 0;
+}
+
+/* --- Links & Active States --- */
+header a, .logout-btn {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    transition: color 0.3s ease;
+}
+
+.active-link {
+    color: var(--color-primary-accent) !important;
+    font-weight: 700;
+}
+
+.logout-btn {
+    background: var(--color-bg-medium);
+    padding: 8px 16px;
+    border-radius: var(--border-radius-sm);
+    color: var(--color-white);
+    font-size: 0.9rem;
+}
+
+/* --- Desktop Styles (Media Query) --- */
+@media (min-width: 768px) {
+    .menu-toggle {
+        display: none;
+    }
+
+    .nav-menu {
+        position: static;
+        flex-direction: row;
+        width: auto;
+        height: auto;
+        background-color: transparent;
+        box-shadow: none;
+        gap: var(--spacing-md);
+    }
+
+    header {
+        padding: 0 var(--spacing-xl);
+    }
 }
 
 nav {
